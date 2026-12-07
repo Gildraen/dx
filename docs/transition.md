@@ -2,32 +2,42 @@
 
 Cette note suit la transition de la Feature depuis `Gildraen/dx` vers
 [`Gildraen/dx-dev-feature`](https://github.com/Gildraen/dx-dev-feature). Elle
-est temporaire et devra être retirée une fois le transfert vérifié.
+est temporaire et devra être retirée après publication publique vérifiée et
+migration des consommateurs connus.
 
 ## État
 
-- La nouvelle source conserve l'identifiant Feature et le namespace OCI
-  historiques.
+- La PR [dx-dev-feature#6](https://github.com/Gildraen/dx-dev-feature/pull/6)
+  propose l'ID explicite `developer-setup` et le
+  namespace OCI aligné sur le dépôt :
+  `ghcr.io/gildraen/dx-dev-feature/developer-setup`.
 - Le dépôt `dx` ne doit plus publier cette Feature après la conversion en
   catalogue.
-- La nouvelle source est fusionnée, mais une fusion ne prouve pas qu'un nouvel
-  artefact a été publié ni qu'il est accessible anonymement.
-- Les consommateurs connus restent `dx-agents` et `renovate-config`; leur
-  configuration doit rester intacte jusqu'à la vérification du nouvel artefact.
+- La GitHub Release `1.6.0` existe, mais son push GHCR vers l'ancien namespace a
+  échoué. Les tags publics de `ghcr.io/gildraen/dx/dx` s'arrêtent à `1.4.0`.
+- La prochaine release pourrait être `1.6.1` : Release Please la proposera
+  après merge de la PR #6 et une validation réussie sur `main`, si l'App est
+  configurée. Aucun artefact du nouveau namespace n'est publié à ce jour.
+- Les consommateurs connus `dx-agents` et `renovate-config` restent sur l'ancien
+  chemin; leur migration attend la publication publique du nouveau package.
 
-## Étapes de transfert
+## Prochaines étapes
 
-1. Retirer l'ancien workflow de publication du dépôt `dx`.
-2. Vérifier que `dx-dev-feature` a le rôle **Write** sur les packages existants
-   via **Manage Actions access**. Ne pas créer un package concurrent sous un
-   autre chemin sans décision explicite.
-3. Configurer l'application Release Please dans `dx-dev-feature`, puis activer
-   sa garde de publication seulement après la désactivation de l'ancien
-   publisher et la vérification des permissions.
-4. Publier depuis le nouveau dépôt et vérifier le pull anonyme du tag attendu.
-5. Après cette preuve, mettre à jour les lockfiles des consommateurs connus et
-   reconstruire leurs conteneurs. Garder les anciens artefacts GHCR tant que
-   des consommateurs les référencent.
+1. Fusionner `dx-dev-feature#6`; après validation réussie, Release Please
+  devrait proposer le prochain bump (attendu `1.6.1`).
+2. Fusionner cette release PR; le workflow publiera le Feature dans
+  `ghcr.io/gildraen/dx-dev-feature/developer-setup`.
+3. Vérifier le contenu des nouveaux packages, puis rendre publics le package
+  Feature et le package collection créés privés par défaut. Ce changement de
+  visibilité est irréversible. Vérifier ensuite un pull anonyme de la version.
+4. Migrer `dx-agents` et `renovate-config` vers le nouvel ID et URI, régénérer
+   leurs lockfiles et reconstruire leurs conteneurs.
+5. Garder `ghcr.io/gildraen/dx/dx` et ses anciens tags tant que des consumers
+   les utilisent.
+
+Aucun droit **Manage Actions access** sur l'ancien package n'est requis pour
+publier dans le namespace du nouveau dépôt. La publication et la visibilité
+publique restent deux opérations distinctes.
 
 ## Anciens wrappers GitHub Actions
 

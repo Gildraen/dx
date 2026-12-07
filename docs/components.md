@@ -5,7 +5,7 @@ publication. `Gildraen/dx` fournit uniquement cette carte documentaire.
 
 | Dépôt | Responsabilité | Consommation |
 | --- | --- | --- |
-| [dx-dev-feature](https://github.com/Gildraen/dx-dev-feature) | Assemblage et publication de la Dev Container Feature `dx`; télécharge les snapshots des sources agents et outils. | Référence Feature OCI, après publication. |
+| [dx-dev-feature](https://github.com/Gildraen/dx-dev-feature) | Assemblage et publication de la Dev Container Feature; la PR [#6](https://github.com/Gildraen/dx-dev-feature/pull/6) propose l'ID `developer-setup` et le téléchargement des snapshots agents/outils. | `ghcr.io/gildraen/dx-dev-feature/developer-setup`, après merge et publication. |
 | [dx-agents](https://github.com/Gildraen/dx-agents) | Source canonique des instructions, rôles et skills partagés. | Plugin ou checkout selon le consommateur. |
 | [dx-tools](https://github.com/Gildraen/dx-tools) | Source canonique des outils et Taskfiles partagés. | Commandes et includes Taskfile choisis par le consommateur. |
 | [ci-workflows](https://github.com/Gildraen/ci-workflows) | Workflows GitHub Actions réutilisables. | Appels versionnés par les dépôts consommateurs. |
