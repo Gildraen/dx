@@ -15,16 +15,17 @@ migration des consommateurs connus.
   catalogue.
 - La GitHub Release `1.6.0` existe, mais son push GHCR vers l'ancien namespace a
   échoué. Les tags publics de `ghcr.io/gildraen/dx/dx` s'arrêtent à `1.4.0`.
-- La prochaine release pourrait être `1.6.1` : Release Please la proposera
-  après merge de la PR #6 et une validation réussie sur `main`, si l'App est
-  configurée. Aucun artefact du nouveau namespace n'est publié à ce jour.
+- Après merge de la PR #6 et une validation réussie sur `main`, Release Please
+  proposera le bump déterminé par le Conventional Commit fusionné. Vérifier la
+  version générée avant de fusionner la release PR. Aucun artefact du nouveau
+  namespace n'est publié à ce jour.
 - Les consommateurs connus `dx-agents` et `renovate-config` restent sur l'ancien
   chemin; leur migration attend la publication publique du nouveau package.
 
 ## Prochaines étapes
 
 1. Fusionner `dx-dev-feature#6`; après validation réussie, Release Please
-  devrait proposer le prochain bump (attendu `1.6.1`).
+  proposera le prochain bump en fonction du Conventional Commit fusionné.
 2. Fusionner cette release PR; le workflow publiera le Feature dans
   `ghcr.io/gildraen/dx-dev-feature/developer-setup`.
 3. Vérifier le contenu des nouveaux packages, puis rendre publics le package
