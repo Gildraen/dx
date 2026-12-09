@@ -13,8 +13,9 @@ migration des consommateurs connus.
   `ghcr.io/gildraen/dx-dev-feature/developer-setup`.
 - Le dépôt `dx` ne doit plus publier cette Feature après la conversion en
   catalogue.
-- La GitHub Release `1.6.0` existe, mais son push GHCR vers l'ancien namespace a
-  échoué. Les tags publics de `ghcr.io/gildraen/dx/dx` s'arrêtent à `1.4.0`.
+- La dernière GitHub Release existe, mais son push GHCR vers l'ancien namespace
+  a échoué. L'ancien package conserve ses tags publics; le nouveau namespace
+  n'a pas encore d'artefact.
 - Après merge de la PR #6 et une validation réussie sur `main`, Release Please
   proposera le bump déterminé par le Conventional Commit fusionné. Vérifier la
   version générée avant de fusionner la release PR. Aucun artefact du nouveau
@@ -30,7 +31,7 @@ migration des consommateurs connus.
   `ghcr.io/gildraen/dx-dev-feature/developer-setup`.
 3. Vérifier le contenu des nouveaux packages, puis rendre publics le package
   Feature et le package collection créés privés par défaut. Ce changement de
-  visibilité est irréversible. Vérifier ensuite un pull anonyme de la version.
+  visibilité est irréversible. Vérifier ensuite un pull anonyme du tag publié.
 4. Migrer `dx-agents` et `renovate-config` vers le nouvel ID et URI, régénérer
    leurs lockfiles et reconstruire leurs conteneurs.
 5. Garder `ghcr.io/gildraen/dx/dx` et ses anciens tags tant que des consumers
