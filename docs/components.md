@@ -5,7 +5,7 @@ publication. `Gildraen/dx` fournit uniquement cette carte documentaire.
 
 | Dépôt | Responsabilité | Consommation |
 | --- | --- | --- |
-| [dx-dev-feature](https://github.com/Gildraen/dx-dev-feature) | Assemblage et publication de la Dev Container Feature; l'ID et le namespace OCI pendant le transfert sont suivis dans la [note de transition](transition.md). | URI OCI indiqué dans la [note de transition](transition.md), après publication. |
+| [dx-dev-feature](https://github.com/Gildraen/dx-dev-feature) | Assemblage et publication de la Dev Container Feature `developer-setup` à partir des snapshots agents et outils. | Voir le dépôt propriétaire pour les références et versions disponibles. |
 | [dx-agents](https://github.com/Gildraen/dx-agents) | Source canonique des instructions, rôles et skills partagés. | Plugin ou checkout selon le consommateur. |
 | [dx-tools](https://github.com/Gildraen/dx-tools) | Source canonique des outils et Taskfiles partagés. | Commandes et includes Taskfile choisis par le consommateur. |
 | [ci-workflows](https://github.com/Gildraen/ci-workflows) | Workflows GitHub Actions réutilisables. | Appels versionnés par les dépôts consommateurs. |
@@ -19,9 +19,15 @@ consommateurs choisissent séparément leurs workflows et dépendances Renovate.
 Une modification dans un dépôt propriétaire doit y être publiée avant que les
 consommateurs puissent la sélectionner.
 
-## Consommateurs connus
+## Anciens wrappers GitHub Actions
 
-`dx-agents` et `renovate-config` consomment actuellement la Feature. Le
-transfert de son code vers `dx-dev-feature` ne change pas à lui seul un pin
-consommateur ni ne prouve qu'un nouvel artefact GHCR a été publié. Voir la
-[note de transition](transition.md).
+Les chemins `Gildraen/dx/.github/workflows/reusable-validate.yml`,
+`reusable-devcontainer-test.yml` et `reusable-maintenance.yml` ne sont plus
+maintenus ici. Les consommateurs doivent appeler directement le workflow
+correspondant de `Gildraen/ci-workflows`, épinglé par SHA avec son tag dans un
+commentaire Renovate. `reusable-feature-test.yml` n'a pas d'équivalent
+générique; son test reste dans le dépôt `dx-dev-feature`.
+
+Aucun appelant interne aux trois wrappers génériques n'a été trouvé lors du
+recensement. Les usages externes publics n'ont pas pu être exhaustivement
+vérifiés.
